@@ -52,6 +52,7 @@
 <link rel="stylesheet" href="assets/ui/checklist/fragment.css">
 <link rel="stylesheet" href="assets/ui/calendar/fragment.css">
 <link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/search/fragment.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -65,7 +66,7 @@
   #tactics .panel { display: flex; align-items: center; justify-content: center; }
   #tactics .panel > .ui { width: min(100%, 520px); }
   @keyframes cpIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  @keyframes cpGlow { from { transform: translate3d(-4%, -2%, 0) scale(1); opacity: .55; } to { transform: translate3d(6%, 4%, 0) scale(1.12); opacity: .9; } }
+  @keyframes cpGlow { from { transform: translate3d(-1%, -1%, 0) scale(1); opacity: .42; } to { transform: translate3d(2%, 1%, 0) scale(1.03); opacity: .62; } }
   .hero::before { content: ""; position: absolute; left: -10%; right: -10%; top: -30%; height: 90%; background: radial-gradient(60% 60% at 70% 40%, rgba(30, 215, 96, .22), transparent 70%); animation: cpGlow 14s ease-in-out infinite alternate; pointer-events: none; z-index: 0; }
   .hero .hero__lead { animation: cpIn .85s .10s cubic-bezier(.2,.8,.2,1) both; }
   .hero .btn-row { animation: cpIn .85s .20s cubic-bezier(.2,.8,.2,1) both; }
@@ -77,6 +78,14 @@
   .ui-note:nth-child(2) { animation-delay: .12s; }
   .ui-note:nth-child(3) { animation-delay: .24s; }
   @media (prefers-reduced-motion: reduce) { .hero::before, .ui-note, .hero .hero__lead, .hero .btn-row, .hero .hero__facts { animation: none; } }
+  .hero--statement .hero__metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 48px; padding: 24px 0 0; border-top: 1px solid var(--bd2); }
+  .hero--statement .hero__metrics b { display: block; font: 500 38px/1 var(--font-display); color: var(--ac) !important; }
+  .hero--statement .hero__metrics span { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 639px) { .hero--statement .hero__metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; margin-top: 32px; } }
+  .hero--statement .hero__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 48px; align-items: start; }
+  .hero--statement .hero__visual { align-self: start; }
+  .hero--statement .hero__visual .ui-search__field { display: none; }
+  @media (max-width: 1023px) { .hero--statement .hero__top { grid-template-columns: 1fr; } .hero--statement .hero__visual { display: none; } }
   html[data-ground] { --ground-bg: #181818; --ground-surface: #1f1f1f; --ground-ink: #ffffff; --ground-muted: #b3b3b3; --ground-accent: #1ed760; }
   .footer--statement .btn--primary { background: var(--p-action); color: var(--p-action-ink); }
   #tactics h3 { font-size: 18px; }
@@ -108,11 +117,31 @@
 <main id="top">
   <section class="hero hero--statement bg-horizon" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
-      <div>
-        <a class="pill" href="#features"><span>STALZONE Wiki</span><span class="muted">Данные калькулятора и ТТК</span></a>
-        <h1 id="hero-h">Бои, тактика и события клана в одном месте</h1>
-        <p class="hero__lead">ClanPulse считает статистику, хранит тактику на картах и ведёт календарь. Вход по Google, почте или Discord.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://angrybambrbs.github.io/clanpulse/">Войти в ClanPulse</a><a class="btn btn--secondary" href="#features">Открыть возможности</a></div>
+      <div class="hero__top">
+        <div class="hero__copy">
+          <a class="pill" href="#features"><span>STALZONE Wiki</span><span class="muted">Данные калькулятора и ТТК</span></a>
+          <h1 id="hero-h">Бои, тактика и события клана в одном месте</h1>
+          <p class="hero__lead">ClanPulse считает статистику, хранит тактику на картах и показывает состав клана. Вход по Google, почте или Discord.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="https://angrybambrbs.github.io/clanpulse/">Войти в ClanPulse</a><a class="btn btn--secondary" href="#features">Открыть возможности</a></div>
+        </div>
+        <div class="hero__visual panel" role="img" aria-label="Лента ClanPulse: бои, тактика, события и команда">
+          <div class="ui ui-panel ui-search" data-ui="search">
+            <div class="ui-search__field"><span class="ui-search__q"><span data-search-q>клан</span><i class="ui-search__caret"></i></span></div>
+            <div class="ui-search__group">Разделы клана</div>
+            <ul class="ui-search__list" data-search-list>
+              <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>Бои</b> · статистика</span><span class="ui-search__m">10</span></li>
+              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg></span><span class="ui-search__t"><b>Тактика</b> · метки на карте</span><span class="ui-search__m">8</span></li>
+              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg></span><span class="ui-search__t"><b>События</b> · календарь клана</span><span class="ui-search__m">135</span></li>
+              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg></span><span class="ui-search__t"><b>Команда</b> · игроки</span><span class="ui-search__m">55</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="hero__metrics" aria-label="Показатели клана">
+        <div><b>3</b><span>клана</span></div>
+        <div><b>55</b><span>игроков</span></div>
+        <div><b>1258</b><span>сообщений</span></div>
+        <div><b>135</b><span>событий</span></div>
       </div>
       <dl class="hero__facts">
         <div><dt>Предметов в тир-листах</dt><dd data-m-count>1311</dd></div>
@@ -143,24 +172,28 @@
             </div></div>
           </article>
           <article class="card card--row card--open span-6">
-            <h3>Держит тактику на карте</h3>
+            <h3>Держит тактику на картах</h3>
             <p>Метки, захваты и версии плана хранятся рядом с картой, а готовую тактику можно взять из галереи клана.</p>
-            <div class="panel"><div class="ui ui-panel ui-calendar" data-ui="calendar" data-start="12" data-end="16" data-month="Dec">
-              <div class="ui-cal__head"><div class="ui-cal__month">Декабрь <span>2026</span></div><span class="ui-spacer"></span><span class="ui-chip ui-chip--plain ui-chip--ink" data-cal-range>12 – 16 дек</span></div>
-              <div class="ui-cal__dow" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
-              <div class="ui-cal__days"><span class="ui-cal__d is-out"><b>30</b></span><span class="ui-cal__d"><b>1</b></span><span class="ui-cal__d"><b>2</b></span><span class="ui-cal__d"><b>3</b></span><span class="ui-cal__d"><b>4</b></span><span class="ui-cal__d"><b>5</b></span><span class="ui-cal__d"><b>6</b></span><span class="ui-cal__d"><b>7</b></span><span class="ui-cal__d"><b>8</b></span><span class="ui-cal__d"><b>9</b></span><span class="ui-cal__d"><b>10</b></span><span class="ui-cal__d"><b>11</b></span><span class="ui-cal__d is-on" data-d="12"><b>12</b></span><span class="ui-cal__d is-on" data-d="13"><b>13</b></span><span class="ui-cal__d is-on" data-d="14"><b>14</b></span><span class="ui-cal__d is-on" data-d="15"><b>15</b></span><span class="ui-cal__d is-on" data-d="16"><b>16</b></span><span class="ui-cal__d" data-d="17"><b>17</b></span><span class="ui-cal__d" data-d="18"><b>18</b></span><span class="ui-cal__d" data-d="19"><b>19</b></span><span class="ui-cal__d" data-d="20"><b>20</b></span><span class="ui-cal__d" data-d="21"><b>21</b></span><span class="ui-cal__d" data-d="22"><b>22</b></span><span class="ui-cal__d" data-d="23"><b>23</b></span><span class="ui-cal__d" data-d="24"><b>24</b></span><span class="ui-cal__d" data-d="25"><b>25</b></span><span class="ui-cal__d" data-d="26"><b>26</b></span><span class="ui-cal__d" data-d="27"><b>27</b></span><span class="ui-cal__d" data-d="28"><b>28</b></span><span class="ui-cal__d" data-d="29"><b>29</b></span><span class="ui-cal__d" data-d="30"><b>30</b></span><span class="ui-cal__d" data-d="31"><b>31</b></span></div>
+            <div class="panel"><div class="ui ui-panel ui-search" data-ui="search">
+              <div class="ui-search__field"><span class="ui-search__q"><span data-search-q>карта</span><i class="ui-search__caret"></i></span></div>
+              <div class="ui-search__group">Карты клана</div>
+              <ul class="ui-search__list" data-search-list>
+                <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m2 12 4-8 3 5 2-3 3 6z"/></svg></span><span class="ui-search__t"><b>Бердовка</b> · тактика по точкам</span><span class="ui-search__m">готово</span></li>
+                <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 5 5.5 4 5.5-4"/></svg></span><span class="ui-search__t"><b>Дикий Север</b> · метки и захваты</span><span class="ui-search__m">3 версии</span></li>
+                <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 5 5.5 4 5.5-4"/></svg></span><span class="ui-search__t"><b>Северная зона</b> · план отряда</span><span class="ui-search__m">2 версии</span></li>
+              </ul>
             </div></div>
           </article>
         </div>
       </div>
       <div class="grid">
         <article class="card card--row card--open span-6">
-          <h3>Ведёт календарь клана</h3>
-          <p>События и турниры видны всем участникам; время показывается по Москве.</p>
-          <div class="panel"><div class="ui ui-panel ui-calendar" data-ui="calendar" data-start="20" data-end="22" data-month="Dec">
-            <div class="ui-cal__head"><div class="ui-cal__month">Декабрь <span>2026</span></div><span class="ui-spacer"></span><span class="ui-chip ui-chip--plain ui-chip--ink" data-cal-range>20 – 22 дек</span></div>
-            <div class="ui-cal__dow" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
-            <div class="ui-cal__days"><span class="ui-cal__d is-out"><b>30</b></span><span class="ui-cal__d"><b>1</b></span><span class="ui-cal__d"><b>2</b></span><span class="ui-cal__d"><b>3</b></span><span class="ui-cal__d"><b>4</b></span><span class="ui-cal__d"><b>5</b></span><span class="ui-cal__d"><b>6</b></span><span class="ui-cal__d"><b>7</b></span><span class="ui-cal__d"><b>8</b></span><span class="ui-cal__d"><b>9</b></span><span class="ui-cal__d"><b>10</b></span><span class="ui-cal__d"><b>11</b></span><span class="ui-cal__d"><b>12</b></span><span class="ui-cal__d"><b>13</b></span><span class="ui-cal__d"><b>14</b></span><span class="ui-cal__d"><b>15</b></span><span class="ui-cal__d"><b>16</b></span><span class="ui-cal__d"><b>17</b></span><span class="ui-cal__d"><b>18</b></span><span class="ui-cal__d"><b>19</b></span><span class="ui-cal__d is-on" data-d="20"><b>20</b></span><span class="ui-cal__d is-on" data-d="21"><b>21</b></span><span class="ui-cal__d is-on" data-d="22"><b>22</b></span><span class="ui-cal__d" data-d="23"><b>23</b></span><span class="ui-cal__d" data-d="24"><b>24</b></span><span class="ui-cal__d" data-d="25"><b>25</b></span><span class="ui-cal__d" data-d="26"><b>26</b></span><span class="ui-cal__d" data-d="27"><b>27</b></span><span class="ui-cal__d" data-d="28"><b>28</b></span><span class="ui-cal__d" data-d="29"><b>29</b></span><span class="ui-cal__d" data-d="30"><b>30</b></span><span class="ui-cal__d" data-d="31"><b>31</b></span></div>
+            <h3>Считает TTK по Wiki</h3>
+            <p>Время до убийства считается по сборке, оружию и патронам из STALZONE Wiki.</p>
+            <div class="panel"><div class="ui ui-panel ui-stat" data-ui="stat" data-from="1" data-to="1" data-suffix=" выстрел">
+              <div class="ui-stat__head"><div class="ui-stat__top"><span class="ui-stat__label">CR-72 · манекен</span><span class="ui-stat__range">Аккумулятор CR-380</span></div>
+                <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>1 выстрел</span><span class="ui-stat__sub">ровно по Wiki</span></div></div>
+              <div class="ui-stat__chart"><svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/><path class="ui-stat__cover" fill-rule="evenodd" d=""/><g class="ui-stat__bars"><rect rx="3" x="20" y="24" width="44" height="96"/><rect rx="3" x="90" y="34" width="44" height="86"/><rect rx="3" x="160" y="44" width="44" height="76"/><rect rx="3" x="230" y="56" width="44" height="64"/><rect rx="3" x="300" y="70" width="44" height="50"/></g></svg></div>
             </div></div>
           </article>
           <article class="card card--row card--open span-6">
