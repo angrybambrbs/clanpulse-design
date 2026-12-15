@@ -2,6 +2,7 @@
 <!--
   plan
   kind: software (платформа для игровых кланов)
+  layout layout-spotify · Spotify · statement hero
   deal: hero collage, nav-centre, close-type, footer-statement, surface-pairs, solid, wordmark (initial re-dealt: off-grid), grounds topglow
   palette white-signal-red — белый фон и один сигнал-краный акцент: спокойная рабочая поверхность для статистики, без фиолетового «AI-вида»
   type host — Host Grotesk + JetBrains Mono
@@ -35,17 +36,16 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #ffffff; --p-surface: #f2f2f2; --p-ink: #0a0a0a; --p-muted: #6b6b6b;
-  --p-accent: #d92b21; --p-accent-ink: #ffffff; --p-action: #d92b21; --p-action-ink: #ffffff;
-  --p-inv-bg: #000000; --p-inv-surface: #010101; --p-inv-ink: #ffffff; --p-inv-muted: #868686;
-  --p-inv-accent: #d92b21; --p-inv-accent-ink: #ffffff; --p-inv-action: #d92b21; --p-inv-action-ink: #ffffff;
+  --p-bg: #121212; --p-surface: #181818; --p-ink: #ffffff; --p-muted: #b3b3b3;
+  --p-accent: #1ed760; --p-accent-ink: #111111; --p-action: #1ed760; --p-action-ink: #111111;
+  --p-inv-bg: #ffffff; --p-inv-surface: #f5f5f5; --p-inv-ink: #111111; --p-inv-muted: #666666;
+  --p-inv-accent: #1ed760; --p-inv-accent-ink: #111111; --p-inv-action: #1ed760; --p-inv-action-ink: #111111;
   --font-display: "Host Grotesk", system-ui, sans-serif;
   --font-text: "Host Grotesk", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500;
   --display-tracking: -0.035em;
-  --display-tracking-xl: -0.04em;
-}
+  --display-tracking-xl: -0.04em;}
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/stat/fragment.css">
@@ -64,6 +64,21 @@
   #features .panel > .ui { width: min(100%, 520px); }
   #tactics .panel { display: flex; align-items: center; justify-content: center; }
   #tactics .panel > .ui { width: min(100%, 520px); }
+  @keyframes cpIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes cpGlow { from { transform: translate3d(-4%, -2%, 0) scale(1); opacity: .55; } to { transform: translate3d(6%, 4%, 0) scale(1.12); opacity: .9; } }
+  .hero::before { content: ""; position: absolute; left: -10%; right: -10%; top: -30%; height: 90%; background: radial-gradient(60% 60% at 70% 40%, rgba(30, 215, 96, .22), transparent 70%); animation: cpGlow 14s ease-in-out infinite alternate; pointer-events: none; z-index: 0; }
+  .hero .hero__lead { animation: cpIn .85s .10s cubic-bezier(.2,.8,.2,1) both; }
+  .hero .btn-row { animation: cpIn .85s .20s cubic-bezier(.2,.8,.2,1) both; }
+  .hero .hero__facts { animation: cpIn .85s .30s cubic-bezier(.2,.8,.2,1) both; }
+  .card, .panel, .btn, .link, .pill, .nav__link { transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, background-color .35s, box-shadow .35s, color .35s; }
+  .card--open:hover { transform: translateY(-4px); border-color: var(--p-accent); }
+  .panel:hover { box-shadow: 0 18px 44px -26px rgba(30, 215, 96, .45); }
+  .ui-note { animation: cpIn .6s both; }
+  .ui-note:nth-child(2) { animation-delay: .12s; }
+  .ui-note:nth-child(3) { animation-delay: .24s; }
+  @media (prefers-reduced-motion: reduce) { .hero::before, .ui-note, .hero .hero__lead, .hero .btn-row, .hero .hero__facts { animation: none; } }
+  html[data-ground] { --ground-bg: #181818; --ground-surface: #1f1f1f; --ground-ink: #ffffff; --ground-muted: #b3b3b3; --ground-accent: #1ed760; }
+  .footer--statement .btn--primary { background: var(--p-action); color: var(--p-action-ink); }
   #tactics h3 { font-size: 18px; }
   #bot .bot__sub { color: var(--p-ink); }
   #bot .panel { margin-top: 32px; display: flex; align-items: center; justify-content: center; }
@@ -91,45 +106,20 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero-notice">1311 предметов в конструкторе тир-листов STALZONE</p>
-        <h1 id="hero-h">Платформа для игровых кланов</h1>
-        <p class="hero__lead">Бои, отряды, тактика и события клана в одном месте. Статистика считается сама, а бот отвечает в Discord.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="https://angrybambrbs.github.io/clanpulse/">Войти в ClanPulse<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#features">Открыть возможности</a>
-        </div>
-        <p class="hero__proof">Данные калькулятора и ТТК сверены с STALZONE Wiki.</p>
+  <section class="hero hero--statement bg-horizon" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div>
+        <a class="pill" href="#features"><span>STALZONE Wiki</span><span class="muted">Данные калькулятора и ТТК</span></a>
+        <h1 id="hero-h">Бои, тактика и события клана в одном месте</h1>
+        <p class="hero__lead">ClanPulse считает статистику, хранит тактику на картах и ведёт календарь. Вход по Google, почте или Discord.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://angrybambrbs.github.io/clanpulse/">Войти в ClanPulse</a><a class="btn btn--secondary" href="#features">Открыть возможности</a></div>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="Окно ClanPulse со списком разделов клана и результатом боя">
-        <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
-          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>ClanPulse · Клан</span></div>
-          <div class="d-win__body">
-            <div class="d-side">
-              <span class="is-on"><i></i>Пульс</span><span><i></i>Бои</span><span><i></i>Тактика</span><span><i></i>События</span><span><i></i>Команда</span>
-              <span class="d-side__label">Разделы</span><span><i></i>Карты</span><span><i></i>Калькулятор</span><span><i></i>Тир-листы</span>
-            </div>
-            <div class="d-main">
-              <div class="d-main__head"><h4>Пульс клана</h4><span class="d-btn">Открыть отчёт</span></div>
-              <div class="d-tabs"><span class="is-on">Все</span><span>Бои</span><span>События</span></div>
-              <div class="d-rows">
-                <div class="d-row"><span class="d-thumb" style="background:#dedede"></span><div><b>Бой на Бердовке</b><small>Отряд «Север» · тактика</small></div><span class="num">10 мест</span><span class="d-chip">Готово</span></div>
-                <div class="d-row"><span class="d-thumb" style="background:#e9e4d6"></span><div><b>Турнир</b><small>Календарь клана</small></div><span class="num">19:30</span><span class="d-chip d-chip--low">Сбор</span></div>
-                <div class="d-row"><span class="d-thumb" style="background:#d9c7a6"></span><div><b>Тактика карты</b><small>Метки и захваты</small></div><span class="num">3 карты</span><span class="d-chip">Опубликовано</span></div>
-                <div class="d-row"><span class="d-thumb" style="background:#e6e6e6"></span><div><b>Заявки в клан</b><small>Команда</small></div><span class="num">4</span><span class="d-chip d-chip--low">Новые</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
-          <div class="d-card__row"><h5>Отчёт по бою</h5><span class="d-chip" data-step data-step-at="4">Готов</span></div>
-          <p data-step data-step-at="1">K/D и KDA по игрокам</p>
-          <p data-step data-step-at="2">Посещаемость по отрядам</p>
-          <p data-step data-step-at="3">Результат в чате клана</p>
-        </div>
-      </div>
+      <dl class="hero__facts">
+        <div><dt>Предметов в тир-листах</dt><dd data-m-count>1311</dd></div>
+        <div><dt>Разделы</dt><dd>Бои, тактика, события</dd></div>
+        <div><dt>Бот</dt><dd>Discord</dd></div>
+        <div><dt>Данные</dt><dd>STALZONE Wiki</dd></div>
+      </dl>
     </div></div>
   </section>
 

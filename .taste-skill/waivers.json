@@ -1,0 +1,7 @@
+[
+  {
+    "check": "dark-ground",
+    "target": "section#bot > div.wrap > div.panel",
+    "reason": "The dark-on-dark panel is deliberate: the client asked for a fully dark black-and-green page with no light shades, and the UI fragment keeps its own readable contrast."
+  }
+]
